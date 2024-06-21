@@ -1,5 +1,3 @@
-# test
-
 1. Install [official git client for Windows](https://git-scm.com/downloads) and [Node.JS](https://nodejs.org/en/download/package-manager) any way, you would prefer.
 
   I use [Microsoft WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/):
