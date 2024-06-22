@@ -7,9 +7,9 @@
   winget install --name "Node.js" --exact --accept-source-agreements --silent --disable-interactivity
   ```
 
-1. Select the path, you want to store repository and browser data. I select `%userprofile%/Documents/Git/`, directory `Git` inside `My Documents`
+2. Select the path, you want to store repository and browser data. I select `%userprofile%/Documents/Git/`, directory `Git` inside `My Documents`
 
-2. Press `🪟Start` button. Search for `CMD` there and run this commands:
+3. Press `🪟Start` button. Search for `CMD` there and run this commands:
 
    1. Create directories
 
@@ -25,7 +25,7 @@
    git clone https://github.com/vogler/free-games-claimer.git
    ```
 
-3. Create script file with name `fgc.bat` in `%userprofile%\Documents\Git\FGC`
+4. Create script file with name `fgc.bat` in `%userprofile%\Documents\Git\FGC`
 
 ```fgc.bat
 :: Anything after two colons in line in this files is ignored
@@ -63,13 +63,13 @@ timeout 360
   Change username1, username2 in echo for better logs
   You can add as many accounts as you want here, copying last lines in this script
 
-4. Press `🪟Start` button. Search for `Task Scheduler`
+5. Press `🪟Start` button. Search for `Task Scheduler`
 
-5. Press `Create Basic Task...` on the right panel
+6. Press `Create Basic Task...` on the right panel
 
    - Name: `_Free-Games-Claimer`
    - Trigger: `Daily`
    - Start: `05:00:00` (or any time you are comfortable to run this script automatically)
    - Action: `Start program`
    - Program/Script: `%userprofile%\Documents\Git\FGC\fgc.bat`
-6. Now you can see created task in the scheduler list. Right click on it, `Run` to check.
+7. Now you can see created task in the scheduler list. Right click on it, `Run` to check.
