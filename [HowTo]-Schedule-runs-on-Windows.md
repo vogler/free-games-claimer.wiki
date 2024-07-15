@@ -3,8 +3,8 @@
   I use [Microsoft WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/):
 
   ```cmd
-  winget install --name "git.git" --exact --accept-source-agreements --silent --disable-interactivity
-  winget install --name "Node.js" --exact --accept-source-agreements --silent --disable-interactivity
+  winget install "git.git" --accept-source-agreements --silent --disable-interactivity
+  winget install "Node.js" --accept-source-agreements --silent --disable-interactivity
   ```
 
 2. Select the path, you want to store repository and browser data. I select `%userprofile%/Documents/Git/`, directory `Git` inside `My Documents`
