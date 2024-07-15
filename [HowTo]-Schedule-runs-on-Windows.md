@@ -42,6 +42,7 @@ cd %userprofile%\Documents\Git\FGC\free-games-claimer :: This it the directory w
 git checkout . :: decline any changes in repository
 git pull :: download latest updates
 cmd.exe /c npm install package.json :: install needed node.js packages
+cmd.exe /c npx playwright install
 timeout 360 
 
 :: starting the first calim task for user `username1`
