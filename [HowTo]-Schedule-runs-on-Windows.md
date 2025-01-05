@@ -45,16 +45,16 @@ cmd.exe /c npm install package.json :: install needed node.js packages
 cmd.exe /c npx playwright install
 timeout 360 
 
-:: starting the first calim task for user `username1`
+:: starting the first claim task for user `username1`
 echo "username1 epic-games" 
 set BROWSER_DIR=data/username1 :: select relative directory for user data
 cmd.exe /c node epic-games.js :: `cmd.exe /c command` is needed to proceed script in case of errors
 
-:: finishing the first calim task for user `username1`
+:: finishing the first claim task for user `username1`
 
 timeout 360
 
-:: starting the second calim task for user `username2`
+:: starting the second claim task for user `username2`
 echo "username2 epic-games"
 set BROWSER_DIR=data/username2
 cmd.exe /c node gog.js
