@@ -65,6 +65,8 @@ GIT_BRANCH=main
 
 ## 👤 5. Create Per-User Environment Files
 
+You can skip this step, if you log in manually.
+
 For each user in `USERS_LIST`, create a corresponding file named `User1.env`, `User2.env`, etc.
 
 **Example `User1.env`**:
