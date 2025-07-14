@@ -111,8 +111,17 @@ echo ◻ GIT_BRANCH=%GIT_BRANCH% repository branch
 if not exist "GLOBAL_VARIABLES.env" (
     echo 🟥 GLOBAL_VARIABLES.env not found! This file is required. Exiting...
     echo.
-    echo ℹ️  Please create a file named GLOBAL_VARIABLES.env in this directory with at least:
+    echo ℹ️  Please create a file named GLOBAL_VARIABLES.env in this directory with at least the following:
+    echo.
     echo     USERS_LIST=yourUsername1 yourUsername2
+    echo.
+    echo ℹ️  Also you can set there following variables:
+    echo     SHOW=1
+    echo     TIMEOUT=360
+    echo     GIT_BRANCH=main
+    echo.
+    echo 💡 Refer to the documentation:
+    echo     https://github.com/vogler/free-games-claimer/wiki/%5BHowTo%5D-Schedule-runs-on-Windows
     echo.
     TIMEOUT 60
     exit /b 1
@@ -131,6 +140,13 @@ for /f "usebackq tokens=1,* delims==" %%A in ("GLOBAL_VARIABLES.env") do (
 :: Verify USERS_LIST is set and not empty
 if not defined USERS_LIST (
     echo 🟥 USERS_LIST is not defined or empty in GLOBAL_VARIABLES.env! Exiting...
+    echo.
+    echo ℹ️  Make sure your GLOBAL_VARIABLES.env file includes a line like:
+    echo     USERS_LIST=yourUsername1 yourUsername2
+    echo.
+    echo 💡 Refer to the example in the docs:
+    echo     https://github.com/vogler/free-games-claimer/wiki/%5BHowTo%5D-Schedule-runs-on-Windows
+    echo.
     exit /b 1
 )
 
@@ -141,12 +157,14 @@ echo ◻ USERS_LIST = [%USERS_LIST%]
 
 echo 🔷 Checking if everything is installed...
 
+echo ◻ Checking Node.js...
 where node >nul 2>nul
 if errorlevel 1 (
     echo 🟥 Node.js is not installed. Exiting...
     exit /b
 )
 
+echo ◻ Checking npx...
 where npx >nul 2>nul
 if errorlevel 1 (
     echo 🟥 npx is not installed. Exiting...
@@ -164,12 +182,17 @@ cd /d "%userprofile%\Documents\Git\FGC\free-games-claimer" || (
     exit /b
 )
 
+echo ◻ Reverting local changes...
 git checkout .
+
+echo ◻ Switching to branch: %GIT_BRANCH%...
 git checkout %GIT_BRANCH%
+
+echo ◻ Pulling latest changes...
 git pull
 
 :: -----------------------------------------------------------------------------
-:: Install Node.js dependencies and Playwright
+:: Install Node.js packages and Playwright
 
 echo 🔷 Installing Node.js dependencies...
 cmd.exe /c npm install package.json
@@ -177,13 +200,14 @@ cmd.exe /c npm install package.json
 echo 🔷 Installing Playwright...
 cmd.exe /c npx playwright install
 
+:: Move to base dir
 cd /d "%userprofile%\Documents\Git\FGC" || (
     echo 🟥 Failed to switch to base directory. Exiting...
     exit /b
 )
 
 :: -----------------------------------------------------------------------------
-:: Loop through each user
+:: Loop through each user in USERS_LIST
 for %%U in (%USERS_LIST%) do call :claim %%U
 
 goto :eof
@@ -195,6 +219,7 @@ set USER=%1
 echo.
 echo 🔷 Claiming games for user: %USER%
 
+:: Load user-specific environment variables
 if not exist "%USER%.env" (
     echo 🟥 %USER%.env not found. Skipping user: %USER%
     goto :eof
@@ -209,25 +234,46 @@ for /f "usebackq tokens=1,* delims==" %%A in ("%USER%.env") do (
     )
 )
 
-:: Set browser directory default if not provided
-if not defined BROWSER_DIR (
-    set "BROWSER_DIR=data/%USER%"
-    echo ⚙️  BROWSER_DIR defaulted to: %BROWSER_DIR%
+set "BROWSER_DIR=data/%USER%"
+
+:: Check if Epic Games password is defined and not empty
+if defined EG_PASSWORD (
+    if not "%EG_PASSWORD%"=="" (
+        echo 🔷 Claiming Epic Games for %USER%...
+        cmd.exe /c node free-games-claimer/epic-games.js
+    ) else (
+        echo 🟥 EG_PASSWORD is empty for %USER%. Skipping Epic Games claim...
+    )
 )
 
-:: Claim Epic Games
-echo 🔷 Claiming Epic Games for %USER%...
-cmd.exe /c node free-games-claimer/epic-games.js
+:: Check if GOG password is defined and not empty
+if defined GOG_PASSWORD (
+    if not "%GOG_PASSWORD%"=="" (
+        echo 🔷 Claiming GOG games for %USER%...
+        cmd.exe /c node free-games-claimer/gog.js
+    ) else (
+        echo 🟥 GOG_PASSWORD is empty for %USER%. Skipping GOG claim...
+    )
+)
 
-:: Claim GOG
-echo 🔷 Claiming GOG games for %USER%...
-cmd.exe /c node free-games-claimer/gog
+:: Check if Prime Gaming password is defined and not empty
+if defined PG_PASSWORD (
+    if not "%PG_PASSWORD%"=="" (
+        echo 🔷 Claiming Prime Gaming games for %USER%...
+        cmd.exe /c node free-games-claimer/prime-gaming.js
+    ) else (
+        echo 🟥 GOG_PASSWORD is empty for %USER%. Skipping GOG claim...
+    )
+)
+
+:: Optional: more services...
 
 echo 🔷 Waiting %TIMEOUT% seconds before next user...
 timeout %TIMEOUT%
 
 endlocal
 goto :eof
+
 ```
 
 ---
